@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siglo XX Restaurante – Authentic Colombian Food & Delivery</title>
+    <meta name="description" content="Authentic Colombian empanadas & dishes. Made with love and tradition at Siglo XX Restaurante in Chicago.">
+    <link rel="canonical" href="https://sigloxxrestaurante.onlineordering.io/">
+    <meta property="og:title" content="Siglo XX Restaurante – Authentic Colombian Food">
+    <meta property="og:description" content="Authentic Colombian empanadas & dishes. Made with love and tradition.">
+    <meta property="og:type" content="website">
+    
+    <link rel="icon" id="favicon" type="image/png" href="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto:eco,dpr_auto,w_250/v1784833967/SigloXXRestLOGO_1_cjnoa6.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Siglo XX Restaurante",
+      "image": "https://res.cloudinary.com/dzklt0a5u/image/upload/v1784833967/SigloXXRestLOGO_1_cjnoa6.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "3626-22 W Lawrence Ave",
+        "addressLocality": "Chicago",
+        "addressRegion": "IL",
+        "postalCode": "60625",
+        "addressCountry": "US"
+      },
+      "telephone": "773-267-7129",
+      "servesCuisine": "Colombian"
+    }
+    </script>
+
+    <style>
+        :root {
+            /* Colombian Flag Inspired Palette */
+            --color-yellow: #FCD116;
+            --color-blue: #003893;
+            --color-red: #CE1126;
+            
+            --color-yellow-hover: #e5bc13;
+            --color-blue-hover: #002b73;
+            --color-red-hover: #b00f20;
+
+            --color-text-dark: #1A1A1A;
+            --color-text-light: #5A5A5A;
+            --color-white: #ffffff;
+            --color-background: #FAFAFA;
+            --color-surface: #FFFFFF;
+            --color-footer: #001f54; /* Deep Navy */
+            
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--color-text-dark);
+            background-color: var(--color-background);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Top Colombian Accent Bar */
+        .colombian-bar {
+            height: 6px;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1001;
+            background: linear-gradient(to right, var(--color-yellow) 0%, var(--color-yellow) 50%, var(--color-blue) 50%, var(--color-blue) 75%, var(--color-red) 75%, var(--color-red) 100%);
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 6px;
+            left: 0;
+            right: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 16px 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition-smooth);
+        }
+
+        .navbar.scrolled {
+            padding: 12px 0;
+            background-color: rgba(255, 255, 255, 0.98);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-blue);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--color-text-dark);
+            letter-spacing: 1.2px;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-red);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--color-blue);
+        }
+
+        .lang-switcher {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f0f0f0;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .lang-btn {
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--color-text-light);
+            transition: var(--transition-smooth);
+        }
+
+        .lang-btn.active {
+            font-weight: 700;
+            color: var(--color-blue);
+        }
+
+        .lang-divider {
+            color: #ccc;
+        }
+
+        .navbar-toggler {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .toggler-icon {
+            width: 28px;
+            height: 2px;
+            background-color: var(--color-blue);
+            transition: var(--transition-smooth);
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 90vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* SE RESTAURÓ LA IMAGEN ORIGINAL DEL HERO */
+            background-image: url('https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_1200/v1784835040/Gemini_Generated_Image_gqskpygqskpygqsk_yzbchy.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            margin-top: 6px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,31,84,0.7) 0%, rgba(0,0,0,0.6) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--color-white);
+            padding: 0 20px;
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-logo {
+            max-height: 160px;
+            width: auto;
+            display: block;
+            margin: 0 auto 30px;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: 82px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-sans);
+            font-size: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            color: rgba(255,255,255,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .hero-subtitle::before, .hero-subtitle::after {
+            content: '';
+            height: 1px;
+            width: 40px;
+            background-color: var(--color-yellow);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 36px;
+            font-family: var(--font-sans);
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 50px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+
+        .btn-filled {
+            background: var(--color-yellow);
+            color: var(--color-blue);
+            box-shadow: 0 10px 20px rgba(252, 209, 22, 0.3);
+        }
+
+        .btn-filled:hover, .btn-filled:focus {
+            background: var(--color-yellow-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(252, 209, 22, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--color-white);
+            color: var(--color-white);
+        }
+
+        .btn-outline:hover, .btn-outline:focus {
+            background: var(--color-white);
+            color: var(--color-blue);
+            transform: translateY(-3px);
+        }
+
+        .hero-address {
+            font-size: 16px;
+            font-weight: 400;
+            color: rgba(255,255,255,0.8);
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Hide menutech custom element visually, keep in DOM for script integrity */
+        menutech-orders {
+            display: none !important;
+        }
+
+        /* Section Titles */
+        .section-header {
+            margin-bottom: 50px;
+        }
+
+        .section-header.centered {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .section-subtitle {
+            font-family: var(--font-sans);
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--color-red);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-subtitle::before {
+            content: '';
+            width: 20px;
+            height: 2px;
+            background-color: var(--color-yellow);
+        }
+
+        .section-header.centered .section-subtitle::after {
+            content: '';
+            width: 20px;
+            height: 2px;
+            background-color: var(--color-yellow);
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 46px;
+            font-weight: 700;
+            color: var(--color-blue);
+            line-height: 1.2;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 120px 0;
+            background-color: var(--color-surface);
+            position: relative;
+        }
+
+        /* Subtle Background Pattern */
+        .about-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.03;
+            background-image: radial-gradient(var(--color-blue) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-text p {
+            color: var(--color-text-light);
+            margin-bottom: 20px;
+            font-size: 22px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        
+        .about-text p strong {
+            font-weight: 600;
+            color: var(--color-blue);
+        }
+
+        .about-images {
+            position: relative;
+            height: 500px;
+        }
+
+        .about-image {
+            position: absolute;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .about-image:nth-child(1) {
+            width: 70%;
+            height: 80%;
+            top: 0;
+            left: 0;
+            z-index: 2;
+        }
+
+        .about-image:nth-child(2) {
+            width: 60%;
+            height: 70%;
+            bottom: 0;
+            right: 0;
+            z-index: 1;
+            transform: translate(20px, 20px);
+        }
+
+        .about-images:hover .about-image:nth-child(1) {
+            transform: translate(-10px, -10px);
+        }
+        .about-images:hover .about-image:nth-child(2) {
+            transform: translate(30px, 30px);
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 100px 0;
+            background-color: var(--color-background);
+        }
+
+        #gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 50px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            cursor: pointer;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,56,147,0.8), transparent);
+            opacity: 0;
+            transition: var(--transition-smooth);
+            z-index: 1;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.08);
+        }
+
+        /* Info Section */
+        .info-section {
+            padding: 100px 0;
+            background-color: var(--color-surface);
+            position: relative;
+        }
+
+        .info-box {
+            background: var(--color-white);
+            border-radius: 24px;
+            padding: 70px 50px;
+            box-shadow: 0 20px 50px rgba(0,56,147,0.05);
+            border: 1px solid rgba(0,0,0,0.03);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(to right, var(--color-yellow), var(--color-blue), var(--color-red));
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .info-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: var(--color-background);
+            border-radius: 16px;
+            transition: var(--transition-smooth);
+        }
+
+        .info-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.04);
+            background: var(--color-white);
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 20px;
+            color: var(--color-red);
+            background: rgba(206, 17, 38, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-item h4 {
+            font-family: var(--font-serif);
+            font-size: 22px;
+            color: var(--color-blue);
+            margin-bottom: 12px;
+        }
+
+        .info-item p {
+            color: var(--color-text-light);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--color-footer);
+            padding: 80px 0 30px;
+            color: #d1d5db;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .site-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="1"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-brand {
+            margin-bottom: 20px;
+        }
+
+        .footer-logo {
+            max-height: 80px;
+            margin-bottom: 20px;
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-title {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            color: var(--color-white);
+            margin-bottom: 24px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--color-yellow);
+        }
+
+        .footer-col p {
+            font-size: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .social-icons {
+            margin-top: 24px;
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: var(--color-white);
+            transition: var(--transition-smooth);
+        }
+
+        .social-link:hover {
+            background: var(--color-yellow);
+            color: var(--color-blue);
+            transform: translateY(-3px);
+        }
+
+        .copyright-bar {
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            font-size: 14px;
+            position: relative;
+            z-index: 2;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero-title { font-size: 60px; }
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .about-images { height: 400px; order: -1; }
+            .info-grid { grid-template-columns: 1fr; gap: 20px; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-toggler { display: flex; }
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background-color: var(--color-white);
+                padding: 30px 20px;
+                gap: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: var(--transition-smooth);
+            }
+            .nav-menu.active { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+            .hero-title { font-size: 46px; }
+            .hero-subtitle { font-size: 16px; }
+            .section-title { font-size: 36px; }
+            .info-box { padding: 40px 24px; }
+            .btn { width: 100%; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title { font-size: 38px; }
+            .hero-buttons { flex-direction: column; width: 100%; }
+            .about-images { height: 300px; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+    
+    <script>
+        window.MENU_TECH_STATE = {
+            "lang":"es",
+            "showReservations":false,
+            "showAbout":true,
+            "showPromo":false,
+            "showGallery":true,
+            "showCatering":false,
+            "showInfo":true,
+            "showDelivery":false,
+            "cuid":"000000",
+            "ruid":"000000",
+            "title":"Siglo XX Restaurante",
+            "logoImg":"https://res.cloudinary.com/dzklt0a5u/image/upload/v1784833967/SigloXXRestLOGO_1_cjnoa6.png",
+            "heroAddress":"3626-22 W Lawrence Ave, Chicago, IL 60625",
+            /* SE RESTAURÓ LA IMAGEN ORIGINAL DEL HERO */
+            "heroImg":"https://res.cloudinary.com/dzklt0a5u/image/upload/v1784835040/Gemini_Generated_Image_gqskpygqskpygqsk_yzbchy.png",
+            "aboutImg1":"https://res.cloudinary.com/dzklt0a5u/image/upload/v1784835044/IMG-20260714-WA0039_xoiuae.jpg",
+            "aboutImg2":"https://res.cloudinary.com/dzklt0a5u/image/upload/v1784835046/IMG-20260714-WA0038_igu3wt.jpg",
+            "gallery":[
+                "https://res.cloudinary.com/dzklt0a5u/image/upload/v1784835065/PLATO_PAISA_g1tomo.jpg",
+                "https://res.cloudinary.com/dzklt0a5u/image/upload/v1784835066/PLATILLO_DE_POLLO_nmv7fp.jpg",
+                "https://res.cloudinary.com/dzklt0a5u/image/upload/v1784835067/PAPAS_RELLENAS_pla99v.jpg",
+                "https://res.cloudinary.com/dzklt0a5u/image/upload/v1784835070/CARNE_ASADA_sxwpi1.jpg",
+                "https://res.cloudinary.com/dzklt0a5u/image/upload/v1784835070/CALENTADO_jc6l7y.jpg",
+                "https://res.cloudinary.com/dzklt0a5u/image/upload/v1784835071/BISTEC_A_CABALLO_O_ENCEBOLLADO_iee498.jpg"
+            ],
+            "contact":{
+                "phone":"773-267-7129",
+                "address":"3626-22 W Lawrence Ave, Chicago, IL 60625",
+                "hours":"Tuesday: Closed \nWednesday – Monday: 9:00 AM – 6:00 PM"
+            },
+            "socials":[
+                {"platform":"instagram","url":"https://www.instagram.com/vergarachris76/"},
+                {"platform":"facebook","url":"https://www.facebook.com/profile.php?id=61561141419508&locale=es_LA"},
+                {"platform":"tiktok","url":"https://www.tiktok.com/@christianvergara000"}
+            ],
+            "paragraphs":{
+                /* SE ACTUALIZÓ EL CONTENIDO DEL ABOUT US */
+                "about":"Authentic Colombian empanadas & dishes\n\nMade with love and tradition"
+            },
+            "titles":{
+                "about-title":"We are Siglo XX Restaurante",
+                "about-subtitle":"About Us",
+                "gallery-title":"Delicious Colombian Food",
+                "gallery-subtitle":"Authentic Flavors",
+                "info-title":"Information",
+                "info-subtitle":"Visit Us"
+            },
+            "info":{
+                "hours":"Tuesday: Closed\nWednesday – Monday: 9:00 AM – 6:00 PM",
+                "phone":"773-267-7129",
+                "address":"3626-22 W Lawrence Ave, Chicago, IL 60625"
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="colombian-bar"></div>
+    
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="navbar-brand" id="nav-brand">Siglo XX Restaurante</a>
+            <button class="navbar-toggler" id="navbar-toggler" aria-label="Toggle navigation">
+                <span class="toggler-icon"></span>
+                <span class="toggler-icon"></span>
+                <span class="toggler-icon"></span>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#" class="nav-link active" data-es="Inicio" data-en="Home">Inicio</a></li>
+                <li><a href="#about-section" class="nav-link" data-es="Nosotros" data-en="About Us">Nosotros</a></li>
+                <li><a href="#gallery-section" class="nav-link" data-es="Menú" data-en="Menu">Menú</a></li>
+                <li><a href="#info-section" class="nav-link" data-es="Contacto" data-en="Contact">Contacto</a></li>
+                <li class="lang-switcher">
+                    <span id="lang-es" class="lang-btn active" role="button" tabindex="0">ES</span>
+                    <span class="lang-divider">|</span>
+                    <span id="lang-en" class="lang-btn" role="button" tabindex="0">EN</span>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero-section">
+        <div class="hero-content">
+            <img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto:eco,dpr_auto,w_250/v1784833967/SigloXXRestLOGO_1_cjnoa6.png" id="hero-logo" alt="Siglo XX Logo" class="hero-logo" width="160" height="160">
+            <h1 class="hero-title" id="hero-title" data-es="Sabor Auténtico Colombiano" data-en="Authentic Colombian Flavor">Sabor Auténtico Colombiano</h1>
+            <div class="hero-subtitle" data-es="Tradición & Pasión" data-en="Tradition & Passion">Tradición & Pasión</div>
+            
+            <div class="hero-buttons">
+                <!-- Direct Online Order Button Overriding Auto-gen -->
+                <a href="https://sigloxxrestaurante.onlineordering.io/en/menu" class="btn btn-filled" data-es="Pedir en Línea" data-en="Order Online" target="_blank" rel="noopener noreferrer">
+                    <svg style="width:20px;height:20px;margin-right:8px;fill:currentColor" viewBox="0 0 24 24"><path d="M17 18a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2c0-1.11.89-2 2-2M1 2h3.27l.94 2H20c.55 0 1 .45 1 1c0 .17-.05.34-.14.49l-3.58 6.47c-.34.61-1 1.04-1.75 1.04H8.1l-.9 1.63-.03.12c0 .14.11.25.25.25H19v2H7a2 2 0 0 1-2-2c0-.35.09-.68.24-.96l1.36-2.45L3 4H1V2m6 16a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2c0-1.11.89-2 2-2m9-7l2.78-5H6.14l2.36 5H16Z"/></svg>
+                    <span class="btn-text">Pedir en Línea</span>
+                </a>
+
+                <!-- Scripts Required by Menutech -->
+                <script src="https://www.fbgcdn.com/embedder/js/ewm2.js"></script>
+                <script src="https://menutech.xyz/menutechUI.min.js"></script>
+                <menutech-orders id="hero-orders" cuid="000000" ruid="000000" background="#f2a04a" color="#ffffff" data-glf-cuid="000000" data-glf-ruid="000000"></menutech-orders>
+                
+                <a href="#info-section" class="btn btn-outline" data-es="Visítanos" data-en="Visit Us">Visítanos</a>
+            </div>
+            
+            <p class="hero-address">
+                <svg style="width:18px;height:18px;fill:var(--color-yellow)" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                <span id="hero-address">3626-22 W Lawrence Ave, Chicago, IL 60625</span>
+            </p>
+        </div>
+    </header>
+
+    <!-- About Us Section -->
+    <section class="about-section" id="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <div class="section-header">
+                        <div class="section-subtitle" id="about-subtitle" data-es="Nuestra Historia" data-en="Our Story">Nuestra Historia</div>
+                        <h2 class="section-title" id="about-title" data-es="Somos Siglo XX Restaurante" data-en="We are Siglo XX Restaurante">Somos Siglo XX Restaurante</h2>
+                    </div>
+                    <!-- SE ACTUALIZÓ EL CONTENIDO DEL ABOUT US -->
+                    <p id="about-p1" data-es="Auténticas empanadas y platillos colombianos" data-en="Authentic Colombian empanadas & dishes">Auténticas empanadas y platillos colombianos</p>
+                    <p id="about-p2" data-es="Hechos con amor y tradición" data-en="Made with love and tradition">Hechos con amor y tradición</p>
+                    <p id="about-p3" data-es="" data-en="" style="display:none;"></p>
+                </div>
+                <div class="about-images">
+                    <img id="about-img-1" src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_600/v1784835044/IMG-20260714-WA0039_xoiuae.jpg" alt="Platillo Colombiano 1" class="about-image" loading="lazy">
+                    <img id="about-img-2" src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_600/v1784835046/IMG-20260714-WA0038_igu3wt.jpg" alt="Platillo Colombiano 2" class="about-image" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery-section">
+        <div class="container">
+            <div class="section-header centered">
+                <div class="section-subtitle" id="gallery-subtitle" data-es="Tradición en cada plato" data-en="Tradition in every dish">Tradición en cada plato</div>
+                <h2 class="section-title" id="gallery-title" data-es="Deliciosa Comida Colombiana" data-en="Delicious Colombian Food">Deliciosa Comida Colombiana</h2>
+            </div>
+            <div id="gallery-container">
+                <!-- Dynamically populated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info-section" id="info-section">
+        <div class="container">
+            <div class="info-box">
+                <div class="section-header centered">
+                    <div class="section-subtitle" id="info-subtitle" data-es="Te Esperamos" data-en="We await you">Te Esperamos</div>
+                    <h2 class="section-title" id="info-title" data-es="Información de Contacto" data-en="Contact Information">Información de Contacto</h2>
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg style="width:24px;height:24px;fill:currentColor" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                        </div>
+                        <h4 data-es="Horarios" data-en="Opening Hours">Horarios</h4>
+                        <p id="info-hours">Tuesday: Closed<br>Wednesday – Monday: 9:00 AM – 6:00 PM</p>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg style="width:24px;height:24px;fill:currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        </div>
+                        <h4 data-es="Teléfono" data-en="Phone">Teléfono</h4>
+                        <p id="info-phone">773-267-7129</p>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg style="width:24px;height:24px;fill:currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                        </div>
+                        <h4 data-es="Ubicación" data-en="Location">Ubicación</h4>
+                        <p id="info-address">3626-22 W Lawrence Ave, Chicago, IL 60625</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-brand">
+                    <img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto:eco,dpr_auto,w_250/v1784833967/SigloXXRestLOGO_1_cjnoa6.png" class="footer-logo" alt="Siglo XX Logo">
+                    <p data-es="Auténtico sabor colombiano en el corazón de Chicago. Una experiencia culinaria inolvidable." data-en="Authentic Colombian flavor in the heart of Chicago. An unforgettable culinary experience.">Auténtico sabor colombiano en el corazón de Chicago. Una experiencia culinaria inolvidable.</p>
+                    <div id="social-icons" class="social-icons">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title" data-es="Contacto" data-en="Contact Us">Contacto</h4>
+                    <p><svg style="width:18px;height:18px;fill:var(--color-yellow);flex-shrink:0" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg> <span id="footer-address">3626-22 W Lawrence Ave, Chicago, IL 60625</span></p>
+                    <p><svg style="width:18px;height:18px;fill:var(--color-yellow);flex-shrink:0" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> <span id="footer-phone">773-267-7129</span></p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title" data-es="Horarios" data-en="Opening Hours">Horarios</h4>
+                    <div id="footer-hours" style="line-height: 1.8;">
+                        Tuesday: Closed<br>Wednesday – Monday: 9:00 AM – 6:00 PM
+                    </div>
+                </div>
+            </div>
+            <div class="copyright-bar">
+                © 2015 - <span id="copyright-year"></span> Powered by <a href="https://menutech.xyz/" target="_blank" style="color: var(--color-yellow); font-weight: 700; transition: color 0.3s;">Menutech</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const optimizeCloudinaryUrl = (url, options = {}) => {
+            if (!url || typeof url !== 'string' || !url.includes('res.cloudinary.com')) return url;
+            const [baseUrl, hash] = url.split('#');
+            if (!baseUrl.includes('/upload/')) return url;
+            const parts = baseUrl.split('/upload/');
+            
+            let pathSegments = parts[1].split('/');
+            if (pathSegments.length > 1) {
+                const firstSegment = pathSegments[0];
+                const isVersion = /^v\d+$/.test(firstSegment);
+                const isTransformation = !isVersion && (firstSegment.includes('_') || firstSegment.includes(','));
+                if (isTransformation) pathSegments.shift();
+            }
+            const cleanPath = pathSegments.join('/');
+            
+            let transformations = ['f_auto', 'q_auto:eco', 'dpr_auto'];
+            if (options.width) transformations.push(`w_${options.width}`);
+            if (options.height) transformations.push(`h_${options.height}`);
+            if (options.crop) transformations.push(`c_${options.crop}`);
+            
+            return `${parts[0]}/upload/${transformations.join(',')}/${cleanPath}${hash ? '#'+hash : ''}`;
+        };
+
+        const SOCIAL_ICONS = {
+            instagram: `<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>`,
+            facebook: `<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:currentColor"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg>`,
+            tiktok: `<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:currentColor"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.12-3.44-3.17-3.8-5.46-.4-2.52.49-5.18 2.44-6.9 1.77-1.57 4.25-2.28 6.57-1.89v4.06c-1.28-.4-2.73-.24-3.8.53-1.07.77-1.69 2.07-1.61 3.39.08 1.28.8 2.5 1.9 3.09 1.1.6 2.45.69 3.63.26 1.18-.42 2.11-1.36 2.51-2.54.19-.57.25-1.19.24-1.8V.02z"/></svg>`,
+            twitter: `<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:currentColor"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.12-3.44-3.17-3.8-5.46-.4-2.52.49-5.18 2.44-6.9 1.77-1.57 4.25-2.28 6.57-1.89v4.06c-1.28-.4-2.73-.24-3.8.53-1.07.77-1.69 2.07-1.61 3.39.08 1.28.8 2.5 1.9 3.09 1.1.6 2.45.69 3.63.26 1.18-.42 2.11-1.36 2.51-2.54.19-.57.25-1.19.24-1.8V.02z"/></svg>` // Forced TikTok icon for twitter key per requirement
+        };
+
+        let currentLang = 'es';
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            
+            document.querySelectorAll('[data-es]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) {
+                    if (el.tagName === 'A' && el.querySelector('svg')) {
+                        // Preserve SVG inside buttons if it exists
+                        const svg = el.querySelector('svg').outerHTML;
+                        el.innerHTML = `${svg} <span class="btn-text">${text}</span>`;
+                    } else {
+                        el.textContent = text;
+                    }
+                }
+            });
+
+            const esBtn = document.getElementById('lang-es');
+            const enBtn = document.getElementById('lang-en');
+            if (esBtn && enBtn) {
+                if (lang === 'es') {
+                    esBtn.classList.add('active');
+                    enBtn.classList.remove('active');
+                } else {
+                    enBtn.classList.add('active');
+                    esBtn.classList.remove('active');
+                }
+            }
+        }
+
+        function updateUI(data) {
+            if (!data) return;
+
+            if (data.lang) applyLanguage(data.lang);
+            
+            if (data.title) {
+                document.getElementById('nav-brand').textContent = data.title;
+            }
+
+            if (data.logoImg) {
+                const optLogo = optimizeCloudinaryUrl(data.logoImg, { width: 300 });
+                document.getElementById('hero-logo').src = optLogo;
+                document.querySelector('.footer-logo').src = optLogo;
+                document.getElementById('favicon').href = optLogo;
+            }
+            
+            if (data.heroImg) {
+                const heroSection = document.getElementById('hero-section');
+                if (heroSection) heroSection.style.backgroundImage = `url('${optimizeCloudinaryUrl(data.heroImg, { width: 1200 })}')`;
+            }
+
+            if (data.heroAddress !== undefined) {
+                document.getElementById('hero-address').textContent = data.heroAddress;
+            }
+
+            const sections = {
+                'about-section': data.showAbout !== false,
+                'gallery-section': data.showGallery !== false,
+                'info-section': data.showInfo !== false
+            };
+            Object.keys(sections).forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = sections[id] ? '' : 'none';
+            });
+
+            if (data.info) {
+                const formatInfo = (str) => (str || '').replace(/\n/g, '<br>');
+                document.getElementById('info-hours').innerHTML = formatInfo(data.info.hours);
+                document.getElementById('info-phone').textContent = data.info.phone;
+                document.getElementById('info-address').textContent = data.info.address;
+                
+                document.getElementById('footer-hours').innerHTML = formatInfo(data.info.hours);
+                document.getElementById('footer-phone').textContent = data.info.phone;
+                document.getElementById('footer-address').textContent = data.info.address;
+            }
+
+            if (data.socials) {
+                const container = document.getElementById('social-icons');
+                if (container) {
+                    container.innerHTML = data.socials.map(s => {
+                        // Force TikTok icon if twitter is in the data
+                        let platformKey = s.platform;
+                        if (platformKey === 'twitter' || s.url.includes('tiktok.com')) platformKey = 'tiktok';
+                        
+                        return `
+                        <a href="${s.url}" target="_blank" class="social-link" aria-label="${platformKey}">
+                            ${SOCIAL_ICONS[platformKey] || SOCIAL_ICONS.instagram}
+                        </a>
+                    `}).join('');
+                }
+            }
+
+            if (data.gallery) {
+                const container = document.getElementById('gallery-container');
+                if (container) {
+                    container.innerHTML = data.gallery.map(img => `
+                        <div class="gallery-item">
+                            <img src="${optimizeCloudinaryUrl(img, { width: 600, height: 600, crop: 'fill' })}" class="gallery-img" loading="lazy" alt="Colombian Dish">
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        window.addEventListener('message', (event) => {
+            if (event.data.type === 'UPDATE_CONTENT') updateUI(event.data.data);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const yearEl = document.getElementById('copyright-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            if (window.MENU_TECH_STATE) updateUI(window.MENU_TECH_STATE);
+            
+            // Re-apply language explicitly on load to ensure sync
+            applyLanguage('es');
+
+            document.getElementById('lang-es').addEventListener('click', () => applyLanguage('es'));
+            document.getElementById('lang-en').addEventListener('click', () => applyLanguage('en'));
+
+            // Navbar toggler
+            const navbarToggler = document.getElementById('navbar-toggler');
+            const navMenu = document.getElementById('nav-menu');
+            
+            navbarToggler.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icons = navbarToggler.querySelectorAll('.toggler-icon');
+                if(navMenu.classList.contains('active')) {
+                    icons[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                    icons[1].style.opacity = '0';
+                    icons[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+                } else {
+                    icons.forEach(i => { i.style.transform = 'none'; i.style.opacity = '1'; });
+                }
+            });
+
+            // Navbar scroll effect
+            const navbar = document.querySelector('.navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) navbar.classList.add('scrolled');
+                else navbar.classList.remove('scrolled');
+            });
+
+            // Smooth scroll links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') !== '#') {
+                        e.preventDefault();
+                        const target = document.querySelector(this.getAttribute('href'));
+                        if (target) {
+                            const offset = 80;
+                            const bodyRect = document.body.getBoundingClientRect().top;
+                            const elementRect = target.getBoundingClientRect().top;
+                            const elementPosition = elementRect - bodyRect;
+                            const offsetPosition = elementPosition - offset;
+                            window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                            
+                            // close mobile menu
+                            if(navMenu.classList.contains('active')) {
+                                navbarToggler.click();
+                            }
+                        }
+                    }
+                });
+            });
+
+            // Intersection Observer animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { root: null, rootMargin: '0px', threshold: 0.1 });
+
+            document.querySelectorAll('.about-text, .info-box, .section-header').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
